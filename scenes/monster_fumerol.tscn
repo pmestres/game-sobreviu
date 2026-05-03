@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://q6hphhn5m3u0"]
+
+[ext_resource type="Script" path="res://scripts/monster.gd" id="1_jqv5u"]
+[ext_resource type="Texture2D" path="res://assets/monsters/fumerol_idle_0.png" id="2_67p8o"]
+[ext_resource type="Texture2D" path="res://assets/monsters/fumerol_idle_1.png" id="3_hf3g6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_monster"]
+radius = 20.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fumerol"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_67p8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hf3g6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.5
+}]
+
+[node name="Fumerol" type="CharacterBody2D"]
+script = ExtResource("1_jqv5u")
+monster_name = "Fumerol"
+move_speed = 90.0
+chase_speed = 155.0
+vision_range = 170.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_monster")
+
+[node name="HitArea" type="Area2D" parent="."]
+
+[node name="HitShape" type="CollisionShape2D" parent="./HitArea"]
+shape = SubResource("CircleShape2D_monster")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 8)
+sprite_frames = SubResource("SpriteFrames_fumerol")
+animation = &"idle"
+

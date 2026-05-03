@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/bullet.gd" id="1_3c7n8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
+radius = 6.0
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_3c7n8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bullet")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-10, -3, 6, -3, 10, 0, 6, 3, -10, 3)
+color = Color(1, 0.878431, 0.380392, 1)
+
+[node name="Glow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-12, -5, 8, -5, 12, 0, 8, 5, -12, 5)
+color = Color(1, 0.560784, 0.203922, 0.45)

@@ -1,0 +1,307 @@
+[gd_scene load_steps=17 format=3 uid="uid://bt4v4sp0l4j8a"]
+
+[ext_resource type="Script" path="res://scripts/progression_level.gd" id="1_eb0lw"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_ybuhq"]
+[ext_resource type="Texture2D" path="res://assets/player_idle_0.png" id="3_pvsgm"]
+[ext_resource type="Texture2D" path="res://assets/player_idle_1.png" id="4_dh3tv"]
+[ext_resource type="Texture2D" path="res://assets/player_walk_0.png" id="5_bq98e"]
+[ext_resource type="Texture2D" path="res://assets/player_walk_1.png" id="6_7u6hh"]
+[ext_resource type="Texture2D" path="res://assets/player_back_idle_0.png" id="15_back0"]
+[ext_resource type="Texture2D" path="res://assets/player_back_idle_1.png" id="16_back1"]
+[ext_resource type="Texture2D" path="res://assets/player_back_walk_0.png" id="17_backw0"]
+[ext_resource type="Texture2D" path="res://assets/player_back_walk_1.png" id="18_backw1"]
+[ext_resource type="Texture2D" path="res://assets/modules/floor_lower.png" id="7_20pyk"]
+[ext_resource type="Texture2D" path="res://assets/modules/floor_upper.png" id="8_mtw2e"]
+[ext_resource type="Texture2D" path="res://assets/modules/vent.png" id="9_7e4sf"]
+[ext_resource type="Texture2D" path="res://assets/modules/console.png" id="10_o8j6h"]
+[ext_resource type="Texture2D" path="res://assets/modules/barrel_green.png" id="11_wk3g0"]
+[ext_resource type="Texture2D" path="res://assets/modules/barrier.png" id="12_m9nxj"]
+[ext_resource type="PackedScene" path="res://scenes/monster_bramut.tscn" id="13_7q92o"]
+[ext_resource type="PackedScene" path="res://scenes/monster_fumerol.tscn" id="14_a9p5m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(70, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_pvsgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dh3tv")
+}],
+"loop": true,
+"name": &"idle_front",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_bq98e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pvsgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7u6hh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dh3tv")
+}],
+"loop": true,
+"name": &"walk_front",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_back0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_back1")
+}],
+"loop": true,
+"name": &"idle_back",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_backw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_back0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_backw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_back1")
+}],
+"loop": true,
+"name": &"walk_back",
+"speed": 8.0
+}]
+
+[node name="Level4" type="Node2D"]
+script = ExtResource("1_eb0lw")
+next_scene_path = "res://scenes/level_5.tscn"
+intro_text = "Pantalla 4: xarxa de ventilacio industrial."
+exit_text = "Surts de la xarxa i puges al nucli final."
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.0588235, 0.0588235, 0.0941176, 1)
+
+[node name="TrackNorth" type="Sprite2D" parent="."]
+position = Vector2(-240, -182)
+texture = ExtResource("8_mtw2e")
+
+[node name="TrackNorth2" type="Sprite2D" parent="."]
+position = Vector2(248, -182)
+texture = ExtResource("8_mtw2e")
+
+[node name="TrackSouth" type="Sprite2D" parent="."]
+position = Vector2(-244, 184)
+texture = ExtResource("7_20pyk")
+
+[node name="TrackSouth2" type="Sprite2D" parent="."]
+position = Vector2(248, 184)
+texture = ExtResource("7_20pyk")
+
+[node name="VentColumnA" type="Sprite2D" parent="."]
+position = Vector2(-486, -40)
+texture = ExtResource("9_7e4sf")
+
+[node name="VentColumnB" type="Sprite2D" parent="."]
+position = Vector2(486, 46)
+texture = ExtResource("9_7e4sf")
+
+[node name="ConsoleA" type="Sprite2D" parent="."]
+position = Vector2(-60, -18)
+texture = ExtResource("10_o8j6h")
+
+[node name="ConsoleB" type="Sprite2D" parent="."]
+position = Vector2(214, 40)
+texture = ExtResource("10_o8j6h")
+
+[node name="BarrelA" type="Sprite2D" parent="."]
+position = Vector2(-336, 102)
+texture = ExtResource("11_wk3g0")
+
+[node name="BarrierCenter" type="Sprite2D" parent="."]
+position = Vector2(0, 110)
+texture = ExtResource("12_m9nxj")
+
+[node name="BarrierTop" type="Sprite2D" parent="."]
+position = Vector2(0, -116)
+texture = ExtResource("12_m9nxj")
+
+[node name="DarkWest" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-640, -360, -160, -360, -160, 360, -640, 360)
+color = Color(0.0156863, 0.0196078, 0.0313726, 0.4)
+
+[node name="DarkEast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(160, -360, 640, -360, 640, 360, 160, 360)
+color = Color(0.0156863, 0.0196078, 0.0313726, 0.4)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(-520, 36)
+script = ExtResource("2_ybuhq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(0, 8)
+scale = Vector2(1.65, 1.65)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle_front"
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.58, 0.58)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+enabled = true
+
+[node name="MonsterA" parent="." instance=ExtResource("14_a9p5m")]
+position = Vector2(-118, -114)
+patrol_center = Vector2(-118, -114)
+patrol_radius = 120.0
+
+[node name="MonsterB" parent="." instance=ExtResource("13_7q92o")]
+position = Vector2(146, 120)
+patrol_center = Vector2(146, 120)
+patrol_radius = 100.0
+
+[node name="MonsterC" parent="." instance=ExtResource("14_a9p5m")]
+position = Vector2(364, -30)
+patrol_center = Vector2(364, -30)
+patrol_radius = 80.0
+
+[node name="ExitZone" type="Area2D" parent="."]
+position = Vector2(518, -214)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Frame" type="Polygon2D" parent="ExitZone"]
+polygon = PackedVector2Array(-38, -38, 38, -38, 38, 38, -38, 38)
+color = Color(0.239216, 0.423529, 0.631373, 1)
+
+[node name="Core" type="Polygon2D" parent="ExitZone"]
+polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
+color = Color(0.356863, 0.780392, 0.964706, 1)
+
+[node name="Arrow" type="Polygon2D" parent="ExitZone"]
+polygon = PackedVector2Array(-12, -8, 4, -8, 4, -18, 18, 0, 4, 18, 4, 8, -12, 8)
+color = Color(0.0705882, 0.152941, 0.235294, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 88.0
+offset_right = 430.0
+offset_bottom = 178.0
+color = Color(0.0509804, 0.054902, 0.105882, 1)
+
+[node name="HealthPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 320.0
+offset_bottom = 80.0
+color = Color(0.121569, 0.0470588, 0.0627451, 1)
+
+[node name="HealthTitle" type="Label" parent="CanvasLayer/HUD/HealthPanel"]
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 130.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.960784, 0.760784, 1)
+theme_override_font_sizes/font_size = 20
+text = "VIDES"
+
+[node name="HeartsCounter" type="Label" parent="CanvasLayer/HUD/HealthPanel"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 220.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 0.333333, 0.411765, 1)
+theme_override_font_sizes/font_size = 34
+text = "♥ ♥ ♥"
+
+[node name="Title" type="Label" parent="CanvasLayer/HUD/TopPanel"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 360.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 23
+text = "XARXA DE VENTS"
+
+[node name="LivesText" type="Label" parent="CanvasLayer/HUD/TopPanel"]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 310.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 18
+text = "Passadissos estrets i persecucions"
+
+[node name="InventoryPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 6.0
+offset_left = -330.0
+offset_right = -18.0
+offset_bottom = 80.0
+color = Color(0.0470588, 0.0862745, 0.133333, 1)
+
+[node name="InventoryTitle" type="Label" parent="CanvasLayer/HUD/InventoryPanel"]
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.960784, 0.760784, 1)
+theme_override_font_sizes/font_size = 20
+text = "OBJECTES"
+
+[node name="InventoryCounter" type="Label" parent="CanvasLayer/HUD/InventoryPanel"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 260.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.505882, 0.921569, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "-"
+
+[node name="BottomPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 650.0
+offset_right = 620.0
+offset_bottom = 706.0
+color = Color(0.027451, 0.0352941, 0.0588235, 1)
+
+[node name="Status" type="Label" parent="CanvasLayer/HUD/BottomPanel"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 580.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 20
+text = "Pantalla 4."

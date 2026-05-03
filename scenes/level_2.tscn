@@ -1,0 +1,373 @@
+[gd_scene load_steps=20 format=3 uid="uid://cy6w7h7p1f1v8"]
+
+[ext_resource type="Script" path="res://scripts/progression_level.gd" id="1_3s7b1"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_w4fh0"]
+[ext_resource type="Texture2D" path="res://assets/player_idle_0.png" id="3_jl6o8"]
+[ext_resource type="Texture2D" path="res://assets/player_idle_1.png" id="4_8uvj2"]
+[ext_resource type="Texture2D" path="res://assets/player_walk_0.png" id="5_yywqk"]
+[ext_resource type="Texture2D" path="res://assets/player_walk_1.png" id="6_t6fki"]
+[ext_resource type="Texture2D" path="res://assets/player_back_idle_0.png" id="19_back0"]
+[ext_resource type="Texture2D" path="res://assets/player_back_idle_1.png" id="20_back1"]
+[ext_resource type="Texture2D" path="res://assets/player_back_walk_0.png" id="21_backw0"]
+[ext_resource type="Texture2D" path="res://assets/player_back_walk_1.png" id="22_backw1"]
+[ext_resource type="Texture2D" path="res://assets/modules/floor_cross.png" id="7_floor"]
+[ext_resource type="Texture2D" path="res://assets/modules/floor_upper.png" id="8_upper"]
+[ext_resource type="Texture2D" path="res://assets/modules/floor_lower.png" id="9_lower"]
+[ext_resource type="Texture2D" path="res://assets/modules/reactor.png" id="10_reactor"]
+[ext_resource type="Texture2D" path="res://assets/modules/console.png" id="11_console"]
+[ext_resource type="Texture2D" path="res://assets/modules/barrier.png" id="12_barrier"]
+[ext_resource type="Texture2D" path="res://assets/modules/door.png" id="13_door"]
+[ext_resource type="Texture2D" path="res://assets/modules/vent.png" id="14_vent"]
+[ext_resource type="Texture2D" path="res://assets/modules/barrel_green.png" id="15_green"]
+[ext_resource type="Texture2D" path="res://assets/modules/barrel_yellow.png" id="16_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/monster_bramut.tscn" id="17_bra"]
+[ext_resource type="PackedScene" path="res://scenes/monster_fumerol.tscn" id="18_fum"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(70, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jl6o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8uvj2")
+}],
+"loop": true,
+"name": &"idle_front",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_yywqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jl6o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_t6fki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8uvj2")
+}],
+"loop": true,
+"name": &"walk_front",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_back0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_back1")
+}],
+"loop": true,
+"name": &"idle_back",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_backw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_back0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_backw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_back1")
+}],
+"loop": true,
+"name": &"walk_back",
+"speed": 8.0
+}]
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_3s7b1")
+next_scene_path = "res://scenes/level_3.tscn"
+intro_text = "Pantalla 2: explora el laboratori interior."
+exit_text = "Has travessat el laboratori interior."
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.0431373, 0.0823529, 0.0784314, 1)
+
+[node name="SectorGlow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-640, -360, 640, -360, 640, 360, -640, 360)
+color = Color(0.164706, 0.470588, 0.337255, 0.08)
+
+[node name="BackgroundModules" type="Node2D" parent="."]
+
+[node name="LeftUpper" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-300, -210)
+texture = ExtResource("8_upper")
+
+[node name="RightUpper" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(228, -210)
+texture = ExtResource("8_upper")
+
+[node name="CenterCross" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(0, 8)
+texture = ExtResource("7_floor")
+
+[node name="LowerBandLeft" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-272, 206)
+texture = ExtResource("9_lower")
+
+[node name="LowerBandRight" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(238, 206)
+texture = ExtResource("9_lower")
+
+[node name="CoreNorth" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(0, -136)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("10_reactor")
+
+[node name="CoreSouth" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(0, 154)
+scale = Vector2(0.7, 0.7)
+modulate = Color(0.709804, 1, 0.807843, 0.9)
+texture = ExtResource("10_reactor")
+
+[node name="ContainmentDoorLeft" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-420, -278)
+texture = ExtResource("13_door")
+
+[node name="ContainmentDoorRight" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(420, -278)
+texture = ExtResource("13_door")
+
+[node name="BarrierNorthLeft" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-364, -92)
+texture = ExtResource("12_barrier")
+
+[node name="BarrierNorthRight" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(364, -92)
+texture = ExtResource("12_barrier")
+
+[node name="BarrierSouth" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(0, 112)
+texture = ExtResource("12_barrier")
+
+[node name="ConsoleNW" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-478, 12)
+texture = ExtResource("11_console")
+
+[node name="ConsoleNE" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(478, 12)
+texture = ExtResource("11_console")
+
+[node name="ConsoleSW" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-160, 248)
+texture = ExtResource("11_console")
+
+[node name="ConsoleSE" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(160, 248)
+texture = ExtResource("11_console")
+
+[node name="VentTopLeft" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-500, -292)
+texture = ExtResource("14_vent")
+
+[node name="VentTopRight" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(500, -292)
+texture = ExtResource("14_vent")
+
+[node name="VentBottom" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(0, 302)
+texture = ExtResource("14_vent")
+
+[node name="BarrelClusterA" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(-500, 168)
+texture = ExtResource("15_green")
+
+[node name="BarrelClusterB" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(468, 170)
+texture = ExtResource("16_yellow")
+
+[node name="BarrelClusterC" type="Sprite2D" parent="BackgroundModules"]
+position = Vector2(518, 170)
+texture = ExtResource("16_yellow")
+
+[node name="Atmosphere" type="Node2D" parent="."]
+
+[node name="LeftDarkMass" type="Polygon2D" parent="Atmosphere"]
+polygon = PackedVector2Array(-640, -360, -126, -360, -126, 286, -640, 286)
+color = Color(0.0156863, 0.0313726, 0.0392157, 0.42)
+
+[node name="RightDarkMass" type="Polygon2D" parent="Atmosphere"]
+polygon = PackedVector2Array(126, -360, 640, -360, 640, 286, 126, 286)
+color = Color(0.0156863, 0.0313726, 0.0392157, 0.42)
+
+[node name="SouthDarkMass" type="Polygon2D" parent="Atmosphere"]
+polygon = PackedVector2Array(-640, 248, 640, 248, 640, 360, -640, 360)
+color = Color(0.0117647, 0.0196078, 0.0313726, 0.35)
+
+[node name="CoreLightNorth" type="Polygon2D" parent="Atmosphere"]
+polygon = PackedVector2Array(-150, -274, 150, -274, 150, 4, -150, 4)
+color = Color(0.298039, 0.87451, 0.541176, 0.12)
+
+[node name="CoreLightSouth" type="Polygon2D" parent="Atmosphere"]
+polygon = PackedVector2Array(-120, 46, 120, 46, 120, 284, -120, 284)
+color = Color(0.262745, 0.772549, 0.486275, 0.1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(-32, 204)
+script = ExtResource("2_w4fh0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(0, 8)
+scale = Vector2(1.65, 1.65)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle_front"
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.58, 0.58)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+enabled = true
+
+[node name="MonsterA" parent="." instance=ExtResource("17_bra")]
+position = Vector2(-116, -52)
+patrol_center = Vector2(-116, -52)
+patrol_radius = 100.0
+
+[node name="MonsterB" parent="." instance=ExtResource("18_fum")]
+position = Vector2(212, 118)
+patrol_center = Vector2(212, 118)
+patrol_radius = 120.0
+
+[node name="ExitZone" type="Area2D" parent="."]
+position = Vector2(518, -224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Frame" type="Polygon2D" parent="ExitZone"]
+polygon = PackedVector2Array(-38, -38, 38, -38, 38, 38, -38, 38)
+color = Color(0.192157, 0.470588, 0.352941, 1)
+
+[node name="Core" type="Polygon2D" parent="ExitZone"]
+polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
+color = Color(0.341176, 0.890196, 0.67451, 1)
+
+[node name="Arrow" type="Polygon2D" parent="ExitZone"]
+polygon = PackedVector2Array(-12, -8, 4, -8, 4, -18, 18, 0, 4, 18, 4, 8, -12, 8)
+color = Color(0.0313726, 0.168627, 0.137255, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 88.0
+offset_right = 444.0
+offset_bottom = 188.0
+color = Color(0.0352941, 0.0705882, 0.0862745, 1)
+
+[node name="HealthPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 320.0
+offset_bottom = 80.0
+color = Color(0.121569, 0.0470588, 0.0627451, 1)
+
+[node name="HealthTitle" type="Label" parent="CanvasLayer/HUD/HealthPanel"]
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 130.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.960784, 0.760784, 1)
+theme_override_font_sizes/font_size = 20
+text = "VIDES"
+
+[node name="HeartsCounter" type="Label" parent="CanvasLayer/HUD/HealthPanel"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 220.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 0.333333, 0.411765, 1)
+theme_override_font_sizes/font_size = 34
+text = "♥ ♥ ♥"
+
+[node name="Title" type="Label" parent="CanvasLayer/HUD/TopPanel"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 360.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 23
+text = "CAMBRA BIO-NUCLI"
+
+[node name="LivesText" type="Label" parent="CanvasLayer/HUD/TopPanel"]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 220.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 18
+text = "Nova area completament interna"
+
+[node name="InventoryPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 6.0
+offset_left = -330.0
+offset_right = -18.0
+offset_bottom = 80.0
+color = Color(0.0470588, 0.0862745, 0.133333, 1)
+
+[node name="InventoryTitle" type="Label" parent="CanvasLayer/HUD/InventoryPanel"]
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.960784, 0.760784, 1)
+theme_override_font_sizes/font_size = 20
+text = "OBJECTES"
+
+[node name="InventoryCounter" type="Label" parent="CanvasLayer/HUD/InventoryPanel"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 260.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.505882, 0.921569, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "-"
+
+[node name="BottomPanel" type="ColorRect" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 650.0
+offset_right = 640.0
+offset_bottom = 706.0
+color = Color(0.027451, 0.054902, 0.0705882, 1)
+
+[node name="Status" type="Label" parent="CanvasLayer/HUD/BottomPanel"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 600.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 20
+text = "Pantalla 2."
